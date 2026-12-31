@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual é a sua carta?</title>
+<meta name="description" content="Responda a 15 perguntas rápidas e descubra qual das sete cartas do livro O melhor ainda está por vir tem mais a sua cara hoje.">
+<meta property="og:title" content="Qual é a sua carta?">
+<meta property="og:description" content="Responda a 15 perguntas rápidas e descubra qual das sete cartas do livro O melhor ainda está por vir tem mais a sua cara hoje.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://somoscentuplo.com.br/carta/">
+<meta property="og:image" content="https://somoscentuplo.com.br/carta/cartao.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://somoscentuplo.com.br/carta/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d52a0'/%3E%3Ccircle cx='32' cy='36' r='13' fill='%23f7b934'/%3E%3Cg stroke='%23f7b934' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M32 8v7M13 17l5 5M51 17l-5 5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* Plano: o mundo da capa do livro. Envelope azul, sol amarelo como lacre, papel creme para a carta. Uma coluna, pensada para o celular. */
+:root{--azul:#2d52a0;--azul-noite:#223f80;--azul-claro:#4a6fb8;--creme:#f7f0dc;--sol:#f7b934;--papel:#fbf7ea;--tinta:#1d2f5c;--linha:rgba(247,240,220,.3);
+--f-titulo:'Fraunces',Georgia,'Times New Roman',serif;--f-corpo:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--f-carta:'Literata',Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}
+html{height:100%}
+body{min-height:100%;margin:0}
+body{background:var(--azul);color:var(--creme);font:400 1.0625rem/1.55 var(--f-corpo);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-titulo);font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+em.sol{color:var(--sol);font-style:italic}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+[hidden]{display:none!important}
+.tela{max-width:34rem;margin:0 auto;padding:1.25rem 1.25rem 3rem;display:flex;flex-direction:column;gap:1.25rem;min-height:100%}
+.acao{display:block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:999px;padding:.95rem 1.25rem;background:var(--sol);color:var(--tinta);font-weight:600;font-size:1.0625rem}
+.acao:hover{filter:brightness(1.06)}
+.discreto{background:none;border:0;padding:.5rem 0;color:var(--creme);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.miudo{font-size:.875rem;opacity:.85}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<main id="app">
+
+<!-- 1. Abertura -->
+<style>
+#tela-inicio{gap:1.5rem;padding-top:0}
+.envelope{position:relative;height:11.5rem;margin:0 -1.25rem;overflow:hidden}
+.envelope svg{position:absolute;inset:0;width:100%;height:100%}
+.origem{font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+#tela-inicio h1{font-size:clamp(2.6rem,12vw,3.6rem)}
+.lista-virtudes{font-family:var(--f-titulo);font-style:italic;font-size:1.125rem;line-height:1.5}
+</style>
+<section class="tela" id="tela-inicio">
+  <div class="envelope" aria-hidden="true">
+    <svg viewBox="0 0 400 184" preserveAspectRatio="none"><path d="M0 0 L200 150 L400 0" fill="#3a61ad" stroke="rgba(247,240,220,.35)" stroke-width="2"/></svg>
+    <svg viewBox="0 0 400 184" preserveAspectRatio="xMidYMid meet"><g stroke="#f7b934" stroke-width="3" stroke-linecap="round"><path d="M200 108v-16M178 116l-10-12M222 116l10-12M166 132l-15-5M234 132l15-5"/></g><circle cx="200" cy="146" r="20" fill="#f7b934"/></svg>
+  </div>
+  <p class="origem">Do livro O melhor ainda está por vir</p>
+  <h1>Qual é a <em class="sol">sua</em> carta?</h1>
+  <p>No livro de Ismael Cristo, sete cartas falam de sete virtudes:</p>
+  <p class="lista-virtudes">bom humor, fé e atitude, gratidão, tolerância, coragem, humildade e amor.</p>
+  <p>Responda a 15 perguntas rápidas e descubra, na hora, qual delas tem mais a sua cara hoje e quais esperam por você.</p>
+  <button class="acao" id="comecar" type="button">Começar</button>
+  <p class="miudo">Leva cerca de três minutos. Para ver o resultado, você não precisa deixar nenhum dado. Este é um exercício de autoconhecimento, e não um teste psicológico ou um diagnóstico.</p>
+</section>
+
+<!-- 2. As 14 frases, uma por tela -->
+<style>
+.progresso{display:flex;align-items:center;gap:.75rem;font-size:.875rem;font-variant-numeric:tabular-nums}
+.trilho{flex:1;height:4px;border-radius:2px;background:var(--linha);overflow:hidden}
+.trilho i{display:block;height:100%;background:var(--sol);transition:width .25s}
+.prefixo{font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;margin-top:1rem}
+#frase,#tela-alguem h2{font-size:clamp(1.55rem,6.4vw,2rem);min-height:4.2em}
+.opcoes{display:flex;flex-direction:column;gap:.6rem}
+.opcao{text-align:left;border:1.5px solid var(--linha);border-radius:.75rem;background:transparent;padding:.85rem 1rem;font-weight:500;transition:background .15s,border-color .15s}
+.opcao:hover{border-color:var(--creme)}
+.opcao[aria-pressed="true"]{background:var(--creme);border-color:var(--creme);color:var(--tinta)}
+</style>
+<section class="tela" id="tela-pergunta" hidden>
+  <div class="progresso"><span id="contador">1 de 15</span><div class="trilho"><i id="barra" style="width:0"></i></div></div>
+  <p class="prefixo">Nos últimos 30 dias</p>
+  <h2 id="frase" tabindex="-1"></h2>
+  <div class="opcoes" id="opcoes" role="group" aria-labelledby="frase"></div>
+  <button class="discreto" id="voltar" type="button">Voltar</button>
+</section>
+
+<!-- 3. A pergunta 15, que não pontua -->
+<section class="tela" id="tela-alguem" hidden>
+  <div class="progresso"><span>15 de 15</span><div class="trilho"><i style="width:93.3%"></i></div></div>
+  <p class="prefixo">Última pergunta</p>
+  <h2 id="titulo-alguem" tabindex="-1" style="min-height:0">Enquanto respondia, você pensou em alguém?</h2>
+  <p>Se pensou, que virtude você mais admira nessa pessoa?</p>
+  <div class="opcoes" id="opcoes-alguem" role="group" aria-labelledby="titulo-alguem"></div>
+  <button class="discreto" id="voltar-alguem" type="button">Voltar</button>
+</section>
+
+<!-- 4. O lacre -->
+<style>
+#tela-lacre{align-items:center;text-align:center;justify-content:center;gap:1.5rem;min-height:32rem}
+#tela-lacre h2{font-size:clamp(1.9rem,8vw,2.5rem)}
+.lacre{width:9.5rem;height:9.5rem;border-radius:50%;border:0;background:none;padding:0;display:grid;place-items:center}
+.lacre svg{width:100%;height:100%;animation:pulsar 2.4s ease-in-out infinite}
+@keyframes pulsar{50%{transform:scale(1.06)}}
+</style>
+<section class="tela" id="tela-lacre" hidden>
+  <p class="prefixo">Pronto</p>
+  <h2 id="titulo-lacre" tabindex="-1">A sua carta está <em class="sol">lacrada</em>.</h2>
+  <button class="lacre" id="romper" type="button" aria-label="Romper o lacre e ver a minha carta">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#f7b934" stroke-width="4" stroke-linecap="round"><path d="M60 8v16M60 96v16M8 60h16M96 60h16M23 23l11 11M86 86l11 11M97 23L86 34M34 86L23 97"/></g><circle cx="60" cy="60" r="27" fill="#f7b934"/></svg>
+  </button>
+  <button class="acao" id="romper2" type="button" style="max-width:18rem">Romper o lacre</button>
+</section>
+
+<!-- 5. Empate no topo: o leitor escolhe -->
+<section class="tela" id="tela-empate" hidden>
+  <p class="prefixo">Deu empate</p>
+  <h2 id="titulo-empate" tabindex="-1" style="font-size:clamp(1.55rem,6.4vw,2rem)"></h2>
+  <p>Escolha a que tem mais a sua cara hoje.</p>
+  <div class="opcoes" id="opcoes-empate" role="group" aria-labelledby="titulo-empate"></div>
+</section>
+
+<!-- 6. O resultado -->
+<style>
+#tela-resultado{gap:2.25rem}
+.carta{background:var(--papel);color:var(--tinta);border-radius:.5rem;padding:1.75rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:1rem;box-shadow:0 14px 34px rgba(13,26,60,.35)}
+.carta .numero{font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.carta h2{font-size:clamp(2.3rem,10vw,3.1rem)}
+.carta h2 small{display:block;font:500 1rem/1.4 var(--f-corpo);margin-bottom:.35rem}
+.trecho{font-family:var(--f-carta);font-style:italic;font-size:1.125rem;line-height:1.6;margin:0;padding-left:1rem;border-left:3px solid var(--sol)}
+.fonte{font-size:.875rem}
+.carta .acao{background:var(--azul);color:var(--creme)}
+.bloco{display:flex;flex-direction:column;gap:.9rem}
+.bloco>h2{font-size:1.6rem}
+.espera{text-align:left;border:1.5px solid var(--linha);border-radius:.75rem;background:transparent;padding:1rem;display:flex;flex-direction:column;gap:.35rem}
+.espera b{font-family:var(--f-titulo);font-size:1.3rem;font-weight:600}
+.espera span{font-family:var(--f-carta);font-style:italic}
+.espera small{font-size:.8125rem;opacity:.85}
+.espera[aria-pressed="true"]{background:var(--creme);border-color:var(--creme);color:var(--tinta)}
+.passo{background:var(--azul-noite);border-radius:.75rem;padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem}
+.passo h3{font-size:1.15rem;color:var(--sol)}
+.mensagem{overflow-wrap:anywhere;background:var(--papel);color:var(--tinta);border-radius:.75rem .75rem .75rem .15rem;padding:1rem 1.1rem;font-size:1rem}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.par .acao{padding:.8rem .5rem;font-size:1rem}
+.contorno{background:transparent;border:1.5px solid var(--creme);color:var(--creme)}
+.campo{display:flex;flex-direction:column;gap:.3rem;font-size:.9375rem}
+.campo input[type=text],.campo input[type=email],.campo input[type=tel]{font:inherit;padding:.7rem .8rem;border-radius:.5rem;border:1.5px solid var(--linha);background:var(--azul-noite);color:var(--creme);min-width:0;width:100%}
+.marca{display:flex;gap:.6rem;align-items:flex-start;font-size:.9375rem}
+.marca input{width:1.15rem;height:1.15rem;margin-top:.2rem;accent-color:var(--sol);flex:none}
+.escolha{display:flex;gap:1.25rem;flex-wrap:wrap}
+.aviso{border:1.5px dashed var(--sol);border-radius:.6rem;padding:.75rem .9rem;font-size:.9375rem}
+.etiqueta{display:inline-block;font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--tinta);background:var(--sol);border-radius:3px;padding:.1rem .4rem;vertical-align:.15em;margin-left:.35rem}
+details{font-size:.9375rem}
+details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.somas{list-style:none;padding:0;margin:.75rem 0 0;display:grid;gap:.35rem;font-variant-numeric:tabular-nums}
+.somas li{display:grid;grid-template-columns:8.5rem 1fr 2rem;align-items:center;gap:.6rem}
+.somas .trilho i{transition:none}
+.rodape{border-top:1px solid var(--linha);padding-top:1.25rem;display:flex;flex-direction:column;gap:.75rem}
+</style>
+<section class="tela" id="tela-resultado" hidden>
+  <article class="carta">
+    <p class="numero" id="r-numero"></p>
+    <h2 id="r-titulo" tabindex="-1"></h2>
+    <blockquote class="trecho" id="r-trecho"></blockquote>
+    <p class="fonte" id="r-fonte"></p>
+    <p id="r-leitura">Pelas suas respostas, esta foi a virtude mais presente nos seus últimos 30 dias.</p>
+    <a class="acao" id="r-comprar" target="_blank" rel="noopener">Quero ler a minha carta inteira</a>
+    <p class="fonte" id="r-preco"></p>
+  </article>
+
+  <div class="bloco">
+    <h2 id="r-espera-titulo"></h2>
+    <p>São as virtudes que menos apareceram nas suas respostas. O livro trata cada uma delas como uma habilidade, que se treina. Escolha por qual você quer começar.</p>
+    <div class="opcoes" id="r-esperam" role="group" aria-labelledby="r-espera-titulo"></div>
+    <div class="passo" id="r-passo" hidden aria-live="polite">
+      <h3>O seu primeiro passo</h3>
+      <p id="r-passo-texto"></p>
+      <p class="miudo" id="r-passo-pagina"></p>
+      <p style="margin-top:.5rem">O plano completo tem três exercícios para sete dias. Nós enviamos pelo WhatsApp.</p>
+      <a class="acao" id="r-plano" target="_blank" rel="noopener">Pedir o plano pelo WhatsApp</a>
+      <p class="miudo">Ao tocar no botão, você inicia uma conversa com a Editora Cêntuplo. Usamos o seu número só para responder a esse pedido. <a href="../privacidade/" style="color:inherit">Como cuidamos dos seus dados</a>.</p>
+    </div>
+  </div>
+
+  <div class="bloco">
+    <h2 id="r-alguem-titulo"></h2>
+    <p id="r-alguem-texto"></p>
+    <p class="mensagem" id="r-mensagem"></p>
+    <div class="par">
+      <a class="acao" id="r-whats" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <button class="acao contorno" id="r-copiar" type="button">Copiar a mensagem</button>
+    </div>
+    <p class="miudo" id="r-copiado" aria-live="polite"></p>
+  </div>
+
+  <div class="bloco">
+    <h2>Um livro para você, outro para quem você pensou</h2>
+    <p id="r-oferta"></p>
+    <a class="acao" id="r-comprar2" target="_blank" rel="noopener">Ver o livro na Loja UICLAP</a>
+  </div>
+
+  <div class="rodape">
+    <details>
+      <summary>Como chegamos a este resultado</summary>
+      <p style="margin-top:.6rem">Cada virtude tem duas frases. Somamos as duas respostas: o mínimo é 2 e o máximo é 10. A sua carta é a de maior soma, e as que esperam por você são as de menor soma. Em caso de empate, você escolhe.</p>
+      <ul class="somas" id="r-somas"></ul>
+    </details>
+    <p class="miudo">Este é um exercício de autoconhecimento, e não um teste psicológico ou um diagnóstico. Se você estiver passando por um momento difícil, procure um profissional de saúde. O CVV atende pelo telefone 188, de graça, a qualquer hora.</p>
+    <button class="discreto" id="refazer" type="button">Refazer o teste</button>
+  </div>
+</section>
+
+</main>
+<footer style="max-width:34rem;margin:0 auto;padding:0 1.25rem 2rem;font-size:.8125rem;opacity:.85">Editora Cêntuplo · <a href="../" style="color:inherit">Conheça a editora</a> · <a href="../privacidade/" style="color:inherit">Privacidade</a></footer>
+
+<script>
+/* ---------- Conteúdo: tudo o que muda com o tempo fica aqui em cima ---------- */
+const CONFIG = {
+  preco: 'R$ 44,04',                                   // preço na Loja UICLAP em 29/12/2026
+  loja: 'https://loja.uiclap.com/titulo/ua248734',
+  whatsapp: '5511947571177',                           // WhatsApp da Editora: 55 + DDD + número
+  enderecoDoTeste: 'somoscentuplo.com.br/carta'
+};
+
+/* Trechos literais do livro, conferidos no miolo final de 148 páginas. */
+const VIRTUDES = [
+  { id:'humor', nome:'Bom humor', da:'do Bom humor', carta:'A Carta Número Um', pagina:113,
+    trecho:'O humor torna a vida melhor quando conseguimos rir de nós mesmos, porque nos livra do ridículo de nos levarmos a sério demais e nos dá leveza e lucidez.', paginaTrecho:115,
+    chamada:'Não se leve tão a sério.', paginaChamada:115,
+    passo:'Conte a alguém, ainda hoje, um vexame seu desta semana. Conte rindo.' },
+  { id:'fe', nome:'Fé e atitude', da:'da Fé e atitude', carta:'A Carta Número Dois', pagina:116,
+    trecho:'Repare: a fé levou o paralítico e os amigos até a porta da casa, mas não os fez entrar. O que o aproximou de Jesus foi a iniciativa de subir ao telhado, abrir um buraco e fazer o que fosse preciso.', paginaTrecho:117,
+    chamada:'Você sabe qual é o oposto da fé?', paginaChamada:117,
+    passo:'Escolha uma porta que se fechou para você e escreva três outros caminhos para chegar aonde queria. Dê o primeiro passo do mais simples.' },
+  { id:'gratidao', nome:'Gratidão', da:'da Gratidão', carta:'A Carta Número Três', pagina:121,
+    trecho:'Gratidão é, portanto, uma alegria dupla: esticar ao máximo a alegria do carinho recebido — e ainda dividir um pedaço dela com o próximo, para o momento bom durar mais.', paginaTrecho:122,
+    chamada:'Qual seria a sua palavra?', paginaChamada:121,
+    passo:'Escreva uma carta de agradecimento a alguém, dizendo o que a pessoa fez e o bem que isso causou a você. Entregue.' },
+  { id:'tolerancia', nome:'Tolerância', da:'da Tolerância', carta:'A Carta Número Quatro', pagina:126,
+    trecho:'Sobretudo, aprendamos, de uma vez por todas, que tolerar é um privilégio nosso, que não depende da tolerância ou da intolerância do outro: posso ser tolerante com todos, incluindo os próprios intolerantes.', paginaTrecho:129,
+    chamada:'Guardar ressentimento é como tomar uma dose de veneno todos os dias e ficar torcendo pela morte dos inimigos.', paginaChamada:129,
+    passo:'Escolha uma mágoa e escreva o que aconteceu do ponto de vista da outra pessoa, como se fosse ela contando.' },
+  { id:'coragem', nome:'Coragem', da:'da Coragem', carta:'A Carta Número Cinco', pagina:131,
+    trecho:'Coragem não é a falta do medo, mas a capacidade de enfrentar os perigos e os trabalhos, e prosseguir, apesar do medo.', paginaTrecho:131,
+    chamada:'Basta querer ser corajoso!', paginaChamada:132,
+    passo:'Liste três medos, do menor ao maior, e enfrente o menor ainda nesta semana.' },
+  { id:'humildade', nome:'Humildade', da:'da Humildade', carta:'A Carta Número Seis', pagina:135,
+    trecho:'Nós não somos os erros que cometemos, nem as nossas falhas e fraquezas, e sim pessoas capazes de aprender com as imperfeições do passado e de melhorar aos poucos, como a luz da manhã, que vai brilhando mais e mais até ser dia perfeito.', paginaTrecho:137,
+    chamada:'Como estávamos enganados!', paginaChamada:135,
+    passo:'Escreva sobre uma falha sua do jeito que você escreveria a um amigo que errou.' },
+  { id:'amor', nome:'Amor', da:'do Amor', carta:'A Última Carta', pagina:139,
+    trecho:'Amor não é o que se sente: é o que se faz. E, mais difícil ainda, é o que se deixa fazer.', paginaTrecho:140,
+    chamada:'Você pediria pessoas.', paginaChamada:140,
+    passo:'Procure hoje alguém de quem você sente saudade: ligue, escreva ou visite.' }
+];
+
+/* 14 frases: uma direta e uma invertida por virtude, alternadas, com sete telas entre as duas da mesma virtude. */
+const FRASES = [
+  { v:'humor',      inv:false, t:'Consegui rir de mim mesmo depois de um erro ou de um vexame.' },
+  { v:'fe',         inv:true,  t:'Fiquei esperando ter certeza para começar, e não comecei.' },
+  { v:'gratidao',   inv:false, t:'Voltei para agradecer a alguém, dizendo o bem que aquilo me fez.' },
+  { v:'tolerancia', inv:true,  t:'Carreguei comigo a mágoa de algo que me fizeram.' },
+  { v:'coragem',    inv:false, t:'Fiz, apesar do medo, algo que precisava ser feito.' },
+  { v:'humildade',  inv:true,  t:'Fiquei me cobrando por um erro, como se eu não tivesse o direito de errar.' },
+  { v:'amor',       inv:false, t:'Procurei alguém de quem eu sentia saudade: liguei, escrevi ou visitei.' },
+  { v:'humor',      inv:true,  t:'Dei a um problema pequeno um tamanho que ele não merecia.' },
+  { v:'fe',         inv:false, t:'Diante de uma porta fechada, procurei outro caminho em vez de desistir.' },
+  { v:'gratidao',   inv:true,  t:'Passei mais tempo me queixando do que agradecendo.' },
+  { v:'tolerancia', inv:false, t:'Relevei a falha de alguém, mesmo tendo razão para dar uma bronca.' },
+  { v:'coragem',    inv:true,  t:'Deixei um projeto no papel por medo do que os outros iam pensar.' },
+  { v:'humildade',  inv:false, t:'Reconheci um erro meu sem me justificar.' },
+  { v:'amor',       inv:true,  t:'Recusei uma ajuda de que eu precisava, por orgulho ou vergonha.' }
+];
+const ESCALA = ['Nunca', 'Raramente', 'Às vezes', 'Muitas vezes', 'Quase sempre'];   // valem 1 a 5
+
+/* ---------- A conta (funções puras, testadas à parte) ---------- */
+function somar(respostas) {
+  const s = {};
+  VIRTUDES.forEach(v => { s[v.id] = { total: 0, direta: 0, invertida: 0 }; });
+  FRASES.forEach((f, i) => {
+    const r = respostas[i];
+    const pontos = f.inv ? 6 - r : r;
+    s[f.v].total += pontos;
+    s[f.v][f.inv ? 'invertida' : 'direta'] = pontos;
+  });
+  return s;
+}
+function noTopo(s) {
+  const maior = Math.max(...VIRTUDES.map(v => s[v.id].total));
+  return VIRTUDES.filter(v => s[v.id].total === maior).map(v => v.id);
+}
+/* As cartas que esperam: as duas de menor soma, fora a carta do leitor.
+   Se a terceira empatar com a segunda, entra também. Nunca mais de três. */
+function queEsperam(s, topo) {
+  const resto = VIRTUDES.filter(v => v.id !== topo)
+    .map((v, ordem) => ({ id: v.id, ordem, ...s[v.id] }))
+    .sort((a, b) => a.total - b.total || a.invertida - b.invertida || a.ordem - b.ordem);
+  const corte = resto[1].total;
+  return resto.filter(x => x.total <= corte).slice(0, 3).map(x => x.id);
+}
+
+/* ---------- Estado e telas ---------- */
+const $ = id => document.getElementById(id);
+const virtude = id => VIRTUDES.find(v => v.id === id);
+const novo = () => ({ tela: 'inicio', i: 0, respostas: [], alguem: null, topo: null, espera: null });
+let estado = novo();
+
+function mostrar(tela, foco) {
+  estado.tela = tela;
+  document.querySelectorAll('.tela').forEach(el => { el.hidden = el.id !== 'tela-' + tela; });
+  window.scrollTo(0, 0);
+  if (foco && $(foco)) $(foco).focus({ preventScroll: true });
+}
+
+function botoes(caixa, itens, escolhido, aoEscolher) {
+  caixa.textContent = '';
+  itens.forEach(item => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opcao'; b.textContent = item.rotulo;
+    b.setAttribute('aria-pressed', String(item.valor === escolhido));
+    b.addEventListener('click', () => {
+      caixa.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+      b.setAttribute('aria-pressed', 'true');
+      aoEscolher(item.valor);
+    });
+    caixa.appendChild(b);
+  });
+}
+
+function pergunta() {
+  const i = estado.i;
+  $('contador').textContent = (i + 1) + ' de 15';
+  $('barra').style.width = (i / 15 * 100) + '%';
+  $('frase').textContent = FRASES[i].t;
+  botoes($('opcoes'), ESCALA.map((rotulo, k) => ({ rotulo, valor: k + 1 })), estado.respostas[i], valor => {
+    estado.respostas[i] = valor;
+    setTimeout(() => { if (estado.tela === 'pergunta' && estado.i === i) avancar(); }, 220);
+  });
+  mostrar('pergunta', 'frase');
+}
+function avancar() {
+  if (estado.i < FRASES.length - 1) { estado.i++; pergunta(); } else alguem();
+}
+function alguem() {
+  const itens = VIRTUDES.map(v => ({ rotulo: v.nome, valor: v.id })).concat([{ rotulo: 'Não pensei em ninguém', valor: 'ninguem' }]);
+  botoes($('opcoes-alguem'), itens, estado.alguem, valor => {
+    estado.alguem = valor;
+    setTimeout(() => { if (estado.tela === 'alguem') mostrar('lacre', 'titulo-lacre'); }, 220);
+  });
+  mostrar('alguem', 'titulo-alguem');
+}
+function completo() {
+  return estado.respostas.length === FRASES.length && estado.respostas.every(r => r >= 1 && r <= 5);
+}
+function abrir() {
+  if (!completo()) { estado.i = Math.max(0, estado.respostas.findIndex(r => !(r >= 1 && r <= 5))); pergunta(); return; }
+  const topo = noTopo(somar(estado.respostas));
+  if (topo.length === 1) { estado.topo = topo[0]; resultado(); return; }
+  const n = topo.length === 7 ? 'As sete cartas' : ['', '', 'Duas', 'Três', 'Quatro', 'Cinco', 'Seis'][topo.length] + ' cartas';
+  $('titulo-empate').textContent = n + ' disputam você.';
+  botoes($('opcoes-empate'), topo.map(id => ({ rotulo: virtude(id).nome, valor: id })), null, valor => {
+    estado.topo = valor; estado.espera = null; resultado();
+  });
+  mostrar('empate', 'titulo-empate');
+}
+
+function mensagem() {
+  const minha = virtude(estado.topo);
+  let m = 'Fiz o teste "Qual é a sua carta?". A minha é a ' + minha.da + '.';
+  if (estado.alguem && estado.alguem !== 'ninguem')
+    m += ' Enquanto respondia, pensei em você: eu vejo em você a carta ' + virtude(estado.alguem).da + '.';
+  m += ' Faça também e me conte qual é a sua' + (CONFIG.enderecoDoTeste ? ': ' + CONFIG.enderecoDoTeste : '.');
+  return m;
+}
+
+function resultado() {
+  const s = somar(estado.respostas);
+  const v = virtude(estado.topo);
+  $('r-numero').textContent = v.carta;
+  $('r-titulo').innerHTML = '<small>A sua carta é a ' + v.da.split(' ')[0] + '</small>' + v.nome;
+  $('r-trecho').textContent = v.trecho;
+  $('r-fonte').textContent = 'Página ' + v.paginaTrecho + ' de O melhor ainda está por vir, de Ismael Cristo.';
+  $('r-preco').textContent = CONFIG.preco + ' na Loja UICLAP, mais o frete, calculado pelo seu CEP.';
+  $('r-comprar').href = $('r-comprar2').href = CONFIG.loja;
+
+  const esperam = queEsperam(s, estado.topo);
+  $('r-espera-titulo').textContent = (esperam.length === 3 ? 'Três' : 'Duas') + ' cartas esperam por você';
+  const caixa = $('r-esperam'); caixa.textContent = '';
+  esperam.forEach(id => {
+    const e = virtude(id);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'espera'; b.dataset.id = id;
+    b.setAttribute('aria-pressed', String(estado.espera === id));
+    b.innerHTML = '<b></b><span></span><small></small>';
+    b.children[0].textContent = e.nome;
+    b.children[1].textContent = '“' + e.chamada + '”';
+    b.children[2].textContent = e.carta + ', página ' + e.paginaChamada;
+    b.addEventListener('click', () => { estado.espera = id; passo(); });
+    caixa.appendChild(b);
+  });
+  if (estado.espera && !esperam.includes(estado.espera)) estado.espera = null;
+  passo();
+
+  const pensou = estado.alguem && estado.alguem !== 'ninguem';
+  $('r-alguem-titulo').textContent = pensou ? 'Você pensou em alguém' : 'Quem você gostaria de ver fazendo este teste?';
+  $('r-alguem-texto').textContent = pensou
+    ? 'Você disse que admira nessa pessoa a virtude ' + virtude(estado.alguem).da + '. Diga isso a ela.'
+    : 'Envie a sua carta a um amigo, a um colega ou a alguém da família, e peça a dele de volta.';
+  const m = mensagem();
+  $('r-mensagem').textContent = m;
+  $('r-whats').href = 'https://wa.me/?text=' + encodeURIComponent(m);
+  $('r-copiado').textContent = '';
+
+  $('r-oferta').textContent = 'No livro estão a sua carta inteira e as outras seis. Custa ' + CONFIG.preco +
+    ' na Loja UICLAP, que imprime e envia para o endereço que você indicar, mais o frete.';
+
+  const lista = $('r-somas'); lista.textContent = '';
+  VIRTUDES.forEach(x => {
+    const li = document.createElement('li');
+    li.innerHTML = '<span></span><div class="trilho"><i></i></div><span></span>';
+    li.children[0].textContent = x.nome;
+    li.children[1].firstChild.style.width = (s[x.id].total * 10) + '%';
+    li.children[2].textContent = s[x.id].total;
+    lista.appendChild(li);
+  });
+
+  mostrar('resultado', 'r-titulo');
+}
+function passo() {
+  document.querySelectorAll('#r-esperam .espera').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === estado.espera)));
+  const e = estado.espera && virtude(estado.espera);
+  $('r-passo').hidden = !e;
+  if (!e) return;
+  $('r-passo-texto').textContent = e.passo;
+  $('r-passo-pagina').textContent = 'No livro, a carta ' + e.da + ' começa na página ' + e.pagina + '.';
+  const pedido = 'Olá! Fiz o teste "Qual é a sua carta?". A minha carta é a ' + virtude(estado.topo).da +
+    ' e quero receber o plano de sete dias da carta ' + e.da + '.';
+  $('r-plano').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(pedido);
+}
+
+/* ---------- Ligações ---------- */
+function ligar() {
+  $('comecar').addEventListener('click', () => { estado = novo(); pergunta(); });
+  $('voltar').addEventListener('click', () => { if (estado.i > 0) { estado.i--; pergunta(); } else mostrar('inicio', 'comecar'); });
+  $('voltar-alguem').addEventListener('click', () => { estado.i = FRASES.length - 1; pergunta(); });
+  $('romper').addEventListener('click', abrir);
+  $('romper2').addEventListener('click', abrir);
+  $('refazer').addEventListener('click', () => { estado = novo(); mostrar('inicio', 'comecar'); });
+  document.addEventListener('keydown', e => {
+    if (estado.tela !== 'pergunta' || e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = Number(e.key);
+    if (k >= 1 && k <= 5) $('opcoes').children[k - 1].click();
+  });
+  $('r-copiar').addEventListener('click', () => {
+    const texto = $('r-mensagem').textContent;
+    const ok = () => { $('r-copiado').textContent = 'Mensagem copiada. Agora é só colar na conversa.'; };
+    const falhou = () => { $('r-copiado').textContent = 'Não deu para copiar daqui. Selecione o texto acima e copie.'; };
+    try { navigator.clipboard.writeText(texto).then(ok, falhou); } catch (erro) { falhou(); }
+  });
+}
+
+/* Uma nova versão da página recarrega tudo: o estado é guardado e devolvido aqui. */
+function iniciar(guardado) {
+  ligar();
+  if (guardado && guardado.tela && Array.isArray(guardado.respostas)) {
+    estado = Object.assign(novo(), guardado);
+    if (estado.tela === 'pergunta') pergunta();
+    else if (estado.tela === 'alguem') alguem();
+    else if (estado.tela === 'lacre') mostrar('lacre');
+    else if (estado.tela === 'empate') abrir();
+    else if (estado.tela === 'resultado' && estado.topo && completo()) resultado();
+    else estado = novo();
+  }
+}
+window.claude?.hot?.snapshot?.(() => estado);
+if (window.claude?.hot?.ready) window.claude.hot.ready(iniciar); else iniciar(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
