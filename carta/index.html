@@ -142,6 +142,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .espera[aria-pressed="true"]{background:var(--creme);border-color:var(--creme);color:var(--tinta)}
 .passo{background:var(--azul-noite);border-radius:.75rem;padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem}
 .passo h3{font-size:1.15rem;color:var(--sol)}
+.passo ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.55rem}
 .mensagem{overflow-wrap:anywhere;background:var(--papel);color:var(--tinta);border-radius:.75rem .75rem .75rem .15rem;padding:1rem 1.1rem;font-size:1rem}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .par .acao{padding:.8rem .5rem;font-size:1rem}
@@ -176,12 +177,16 @@ details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3
     <p>São as virtudes que menos apareceram nas suas respostas. O livro trata cada uma delas como uma habilidade, que se treina. Escolha por qual você quer começar.</p>
     <div class="opcoes" id="r-esperam" role="group" aria-labelledby="r-espera-titulo"></div>
     <div class="passo" id="r-passo" hidden aria-live="polite">
-      <h3>O seu primeiro passo</h3>
-      <p id="r-passo-texto"></p>
+      <h3>O seu plano de sete dias</h3>
+      <p>Escolha pelo menos dois dos três exercícios e pratique por sete dias.</p>
+      <ol id="r-plano-lista"></ol>
       <p class="miudo" id="r-passo-pagina"></p>
-      <p style="margin-top:.5rem">O plano completo tem três exercícios para sete dias. Nós enviamos pelo WhatsApp.</p>
-      <a class="acao" id="r-plano" target="_blank" rel="noopener">Pedir o plano pelo WhatsApp</a>
-      <p class="miudo">Ao tocar no botão, você inicia uma conversa com a Editora Cêntuplo. Usamos o seu número só para responder a esse pedido. <a href="../privacidade/" style="color:inherit">Como cuidamos dos seus dados</a>.</p>
+      <div class="par">
+        <a class="acao" id="r-plano-whats" target="_blank" rel="noopener">Guardar no WhatsApp</a>
+        <button class="acao contorno" id="r-plano-copiar" type="button">Copiar o plano</button>
+      </div>
+      <p class="miudo" id="r-plano-copiado" aria-live="polite"></p>
+      <p class="miudo">O primeiro botão abre o seu WhatsApp com o plano pronto. Envie para você mesmo ou para quem vai praticar com você.</p>
     </div>
   </div>
 
@@ -219,9 +224,8 @@ details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3
 <script>
 /* ---------- Conteúdo: tudo o que muda com o tempo fica aqui em cima ---------- */
 const CONFIG = {
-  preco: 'R$ 44,04',                                   // preço na Loja UICLAP em 29/12/2026
+  preco: 'R$ 49,99',                                   // preço na Loja UICLAP conferido em 1º/1/2027 (era R$ 44,04 até 31/12/2026)
   loja: 'https://loja.uiclap.com/titulo/ua248734',
-  whatsapp: '5511947571177',                           // WhatsApp da Editora: 55 + DDD + número
   enderecoDoTeste: 'somoscentuplo.com.br/carta'
 };
 
@@ -230,31 +234,38 @@ const VIRTUDES = [
   { id:'humor', nome:'Bom humor', da:'do Bom humor', carta:'A Carta Número Um', pagina:113,
     trecho:'O humor torna a vida melhor quando conseguimos rir de nós mesmos, porque nos livra do ridículo de nos levarmos a sério demais e nos dá leveza e lucidez.', paginaTrecho:115,
     chamada:'Não se leve tão a sério.', paginaChamada:115,
-    passo:'Conte a alguém, ainda hoje, um vexame seu desta semana. Conte rindo.' },
+    ate:115,
+    plano:["Toda noite, anote três coisas engraçadas que aconteceram no seu dia.", "Escudo do humor: lembre uma crítica que você recebeu e escreva uma resposta leve, que ria da situação, e não da pessoa.", "Conte a alguém um vexame seu desta semana. Conte rindo."] },
   { id:'fe', nome:'Fé e atitude', da:'da Fé e atitude', carta:'A Carta Número Dois', pagina:116,
     trecho:'Repare: a fé levou o paralítico e os amigos até a porta da casa, mas não os fez entrar. O que o aproximou de Jesus foi a iniciativa de subir ao telhado, abrir um buraco e fazer o que fosse preciso.', paginaTrecho:117,
     chamada:'Você sabe qual é o oposto da fé?', paginaChamada:117,
-    passo:'Escolha uma porta que se fechou para você e escreva três outros caminhos para chegar aonde queria. Dê o primeiro passo do mais simples.' },
+    ate:120,
+    plano:["Escreva o menor passo possível neste formato: “Se for [hora e lugar], então eu [ação de cinco minutos]”. Cumpra todos os dias.", "Ensaio mental: antes do passo, feche os olhos por cinco minutos e veja-se dando esse passo, com detalhes.", "Subir ao telhado: escolha uma porta que se fechou para você e liste três outros caminhos para chegar aonde queria."] },
   { id:'gratidao', nome:'Gratidão', da:'da Gratidão', carta:'A Carta Número Três', pagina:121,
     trecho:'Gratidão é, portanto, uma alegria dupla: esticar ao máximo a alegria do carinho recebido — e ainda dividir um pedaço dela com o próximo, para o momento bom durar mais.', paginaTrecho:122,
     chamada:'Qual seria a sua palavra?', paginaChamada:121,
-    passo:'Escreva uma carta de agradecimento a alguém, dizendo o que a pessoa fez e o bem que isso causou a você. Entregue.' },
+    ate:125,
+    plano:["Escreva uma carta de agradecimento a alguém, dizendo o que a pessoa fez e o bem que isso causou a você. Entregue.", "Todo dia, anote três motivos de gratidão por uma pessoa importante da sua vida.", "Antes de dormir, anote três coisas boas do seu dia."] },
   { id:'tolerancia', nome:'Tolerância', da:'da Tolerância', carta:'A Carta Número Quatro', pagina:126,
     trecho:'Sobretudo, aprendamos, de uma vez por todas, que tolerar é um privilégio nosso, que não depende da tolerância ou da intolerância do outro: posso ser tolerante com todos, incluindo os próprios intolerantes.', paginaTrecho:129,
     chamada:'Guardar ressentimento é como tomar uma dose de veneno todos os dias e ficar torcendo pela morte dos inimigos.', paginaChamada:129,
-    passo:'Escolha uma mágoa e escreva o que aconteceu do ponto de vista da outra pessoa, como se fosse ela contando.' },
+    ate:130,
+    plano:["Escolha uma mágoa e escreva o que aconteceu do ponto de vista da outra pessoa, como se fosse ela contando.", "Diário do perdão: toda noite, escreva o que ainda incomoda, declare a intenção de deixar ir e releia antes de dormir.", "Quando alguém falhar com você nesta semana, troque a bronca por uma pergunta: “o que aconteceu?”. Escute a resposta até o fim."] },
   { id:'coragem', nome:'Coragem', da:'da Coragem', carta:'A Carta Número Cinco', pagina:131,
     trecho:'Coragem não é a falta do medo, mas a capacidade de enfrentar os perigos e os trabalhos, e prosseguir, apesar do medo.', paginaTrecho:131,
     chamada:'Basta querer ser corajoso!', paginaChamada:132,
-    passo:'Liste três medos, do menor ao maior, e enfrente o menor ainda nesta semana.' },
+    ate:134,
+    plano:["Escada do medo: liste três medos, do menor ao maior, e enfrente o menor ainda nesta semana.", "Antes de cada passo difícil, escreva a frase “estou com medo de...” e complete. Depois, dê o passo.", "Destrave a sua voz: respire fundo, em quatro tempos, e ensaie em voz alta, diante do espelho, o que você precisa dizer a alguém."] },
   { id:'humildade', nome:'Humildade', da:'da Humildade', carta:'A Carta Número Seis', pagina:135,
     trecho:'Nós não somos os erros que cometemos, nem as nossas falhas e fraquezas, e sim pessoas capazes de aprender com as imperfeições do passado e de melhorar aos poucos, como a luz da manhã, que vai brilhando mais e mais até ser dia perfeito.', paginaTrecho:137,
     chamada:'Como estávamos enganados!', paginaChamada:135,
-    passo:'Escreva sobre uma falha sua do jeito que você escreveria a um amigo que errou.' },
+    ate:138,
+    plano:["Escreva sobre uma falha sua do jeito que você escreveria a um amigo que errou.", "Transforme um erro em medalha: escolha um erro, escreva o que ele ensinou e defina um passo concreto a partir dele.", "Pergunte a alguém de confiança: “onde eu posso estar errado?”. Escute sem se justificar."] },
   { id:'amor', nome:'Amor', da:'do Amor', carta:'A Última Carta', pagina:139,
     trecho:'Amor não é o que se sente: é o que se faz. E, mais difícil ainda, é o que se deixa fazer.', paginaTrecho:140,
     chamada:'Você pediria pessoas.', paginaChamada:140,
-    passo:'Procure hoje alguém de quem você sente saudade: ligue, escreva ou visite.' }
+    ate:144,
+    plano:["Faça um gesto de ajuda por dia, sem contar a ninguém.", "Procure hoje alguém de quem você sente saudade: ligue, escreva ou visite.", "Peça ajuda uma vez nesta semana, e aceite."] }
 ];
 
 /* 14 frases: uma direta e uma invertida por virtude, alternadas, com sete telas entre as duas da mesma virtude. */
@@ -429,16 +440,22 @@ function resultado() {
 
   mostrar('resultado', 'r-titulo');
 }
+function textoDoPlano(e) {
+  return 'O meu plano de sete dias para a carta ' + e.da + ', do teste "Qual é a sua carta?":\n\n' +
+    e.plano.map((item, k) => (k + 1) + '. ' + item).join('\n') +
+    '\n\nNo livro "O melhor ainda está por vir", essa carta vai da página ' + e.pagina + ' à ' + e.ate + '.' +
+    (CONFIG.enderecoDoTeste ? '\n\nFaça o teste: ' + CONFIG.enderecoDoTeste : '');
+}
 function passo() {
   document.querySelectorAll('#r-esperam .espera').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === estado.espera)));
   const e = estado.espera && virtude(estado.espera);
   $('r-passo').hidden = !e;
   if (!e) return;
-  $('r-passo-texto').textContent = e.passo;
-  $('r-passo-pagina').textContent = 'No livro, a carta ' + e.da + ' começa na página ' + e.pagina + '.';
-  const pedido = 'Olá! Fiz o teste "Qual é a sua carta?". A minha carta é a ' + virtude(estado.topo).da +
-    ' e quero receber o plano de sete dias da carta ' + e.da + '.';
-  $('r-plano').href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(pedido);
+  const lista = $('r-plano-lista'); lista.textContent = '';
+  e.plano.forEach(item => { const li = document.createElement('li'); li.textContent = item; lista.appendChild(li); });
+  $('r-passo-pagina').textContent = 'No livro, a carta ' + e.da + ' vai da página ' + e.pagina + ' à ' + e.ate + '.';
+  $('r-plano-whats').href = 'https://wa.me/?text=' + encodeURIComponent(textoDoPlano(e));
+  $('r-plano-copiado').textContent = '';
 }
 
 /* ---------- Ligações ---------- */
@@ -454,12 +471,13 @@ function ligar() {
     const k = Number(e.key);
     if (k >= 1 && k <= 5) $('opcoes').children[k - 1].click();
   });
-  $('r-copiar').addEventListener('click', () => {
-    const texto = $('r-mensagem').textContent;
-    const ok = () => { $('r-copiado').textContent = 'Mensagem copiada. Agora é só colar na conversa.'; };
-    const falhou = () => { $('r-copiado').textContent = 'Não deu para copiar daqui. Selecione o texto acima e copie.'; };
+  const copiar = (texto, aviso, certo) => {
+    const ok = () => { aviso.textContent = certo; };
+    const falhou = () => { aviso.textContent = 'Não deu para copiar daqui. Selecione o texto e copie.'; };
     try { navigator.clipboard.writeText(texto).then(ok, falhou); } catch (erro) { falhou(); }
-  });
+  };
+  $('r-copiar').addEventListener('click', () => copiar($('r-mensagem').textContent, $('r-copiado'), 'Mensagem copiada. Agora é só colar na conversa.'));
+  $('r-plano-copiar').addEventListener('click', () => { const e = estado.espera && virtude(estado.espera); if (e) copiar(textoDoPlano(e), $('r-plano-copiado'), 'Plano copiado.'); });
 }
 
 /* Uma nova versão da página recarrega tudo: o estado é guardado e devolvido aqui. */
