@@ -138,6 +138,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .bloco>h3.gratidao{font-size:1.25rem;color:var(--sol);margin-top:.4rem}
 #r-ebook{display:flex;flex-direction:column;gap:.9rem}
 #r-ebook[hidden]{display:none}
+dialog#convite{width:min(30rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;border:0;border-radius:1.25rem;padding:1.75rem 1.5rem 1.5rem;background:var(--azul-noite);color:var(--creme);box-shadow:0 1.5rem 4rem rgba(0,0,0,.45)}
+dialog#convite[open]{display:flex;flex-direction:column;gap:.9rem}
+dialog#convite::backdrop{background:rgba(13,24,52,.72)}
+dialog#convite h2{font-size:1.5rem}
+dialog#convite .olho{margin:0;font-size:.8125rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sol)}
+dialog#convite p{margin:0}
+dialog#convite ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem}
+dialog#convite .fechar{position:absolute;top:.5rem;right:.6rem;width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:transparent;color:var(--creme);font-size:1.75rem;line-height:1;cursor:pointer}
 .espera{text-align:left;border:1.5px solid var(--linha);border-radius:.75rem;background:transparent;padding:1rem;display:flex;flex-direction:column;gap:.35rem}
 .espera b{font-family:var(--f-titulo);font-size:1.3rem;font-weight:600}
 .espera span{font-family:var(--f-carta);font-style:italic}
@@ -234,6 +242,21 @@ details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3
 </main>
 <footer style="max-width:34rem;margin:0 auto;padding:0 1.25rem 2rem;font-size:.8125rem;opacity:.85">Editora Cêntuplo · <a href="../" style="color:inherit">Conheça a editora</a> · <a href="../privacidade/" style="color:inherit">Privacidade</a></footer>
 
+<dialog id="convite" aria-labelledby="c-titulo">
+  <button class="fechar" id="c-fechar" type="button" aria-label="Fechar">×</button>
+  <p class="olho">Antes de ir para a loja</p>
+  <h2 id="c-titulo">Uma oferta melhor, para você e para quem você admira</h2>
+  <p id="c-texto"></p>
+  <ul id="c-lista">
+    <li id="c-item1"></li>
+    <li id="c-item2"></li>
+    <li id="c-item3"></li>
+  </ul>
+  <a class="acao" id="c-dois" target="_blank" rel="noopener">Quero os dois e o e-book</a>
+  <a class="acao contorno" id="c-um" target="_blank" rel="noopener">Prefiro só o meu exemplar</a>
+  <p class="miudo" id="c-nota"></p>
+</dialog>
+
 <script>
 /* ---------- Conteúdo: tudo o que muda com o tempo fica aqui em cima ---------- */
 const CONFIG = {
@@ -241,6 +264,7 @@ const CONFIG = {
   loja: 'https://loja.uiclap.com/titulo/ua248734',
   presente: 'https://s.uiclap.com/3FU',                // cupom "Presente da Carta": leva ao carrinho com 10% de desconto
   precoComPresente: 'R$ 45,01',                        // conferido no carrinho da UICLAP em 1º/1/2027 (desconto de R$ 4,98)
+  presenteDois: 'https://loja.uiclap.com/carrinho/?add-to-cart=639718&quantity=2&coupon_code=UAC420018JRQTGX8G8ZH',  // conferido em 1º/1/2027: põe dois exemplares no carrinho com o cupom
   doisComPresente: 'R$ 90,02',                         // dois exemplares com o cupom, conferido no carrinho em 1º/1/2027 (R$ 99,98 menos R$ 9,96)
   ebook: 'Sete dias de bom humor',                     // e-book digital dado a quem compra o segundo exemplar para presentear
   ebookArquivo: '/ebook/sete-dias-de-bom-humor.pdf',    // arquivo no próprio site; entregue na confiança a quem diz que comprou dois exemplares
@@ -414,7 +438,8 @@ function resultado() {
   $('r-fonte').textContent = 'Página ' + v.paginaTrecho + ' de O melhor ainda está por vir, de Ismael Cristo.';
   $('r-preco').textContent = 'Presente da Carta: quem faz o teste ganha 10% de desconto no livro. De ' + CONFIG.preco + ' por ' + CONFIG.precoComPresente +
     ' na Loja UICLAP, mais o frete. O botão leva ao carrinho da loja, com o desconto já aplicado.';
-  $('r-comprar').href = $('r-comprar2').href = CONFIG.presente;
+  $('r-comprar').href = CONFIG.presente;
+  $('r-comprar2').href = CONFIG.presenteDois;
 
   const esperam = queEsperam(s, estado.topo);
   $('r-espera-titulo').textContent = (esperam.length === 3 ? 'Três' : 'Duas') + ' cartas esperam por você';
@@ -452,8 +477,18 @@ function resultado() {
   $('r-gratidao').textContent = 'Leve dois exemplares: um para você e um para dar de presente. Quem recebe ganha o livro. E você, que presenteou, ganha de nós o e-book ' +
     CONFIG.ebook + ', de Ismael Cristo, em formato digital.';
   $('r-comprar2').textContent = 'Comprar dois exemplares com o Presente da Carta';
-  $('r-oferta-preco').textContent = 'O botão leva ao carrinho da Loja UICLAP com um exemplar e os 10% de desconto já aplicados. Mude a quantidade para 2: os dois saem por ' +
-    CONFIG.doisComPresente + ', mais o frete.';
+  $('r-oferta-preco').textContent = 'O botão leva ao carrinho da Loja UICLAP com os dois exemplares e os 10% de desconto já aplicados: ' +
+    CONFIG.doisComPresente + ', mais o frete. Confira a quantidade no carrinho antes de pagar.';
+  $('c-texto').textContent = pensou
+    ? 'Você pensou em alguém enquanto respondia. Leve dois exemplares: um para você e um para essa pessoa.'
+    : 'Leve dois exemplares: um para você e um para dar de presente a alguém que você admira.';
+  $('c-item1').textContent = 'Os dois saem por ' + CONFIG.doisComPresente + ', mais o frete, já com os 10% do Presente da Carta.';
+  $('c-item2').textContent = 'Quem recebe ganha o livro.';
+  $('c-item3').textContent = 'Você, que presenteou, ganha de nós o e-book ' + CONFIG.ebook + ', em formato digital.';
+  $('c-dois').href = CONFIG.presenteDois;
+  $('c-um').href = CONFIG.presente;
+  $('c-um').textContent = 'Prefiro só o meu exemplar, por ' + CONFIG.precoComPresente;
+  $('c-nota').textContent = 'Depois de comprar os dois, volte a esta aba e toque em “Já comprei os dois exemplares” para baixar o e-book.';
   $('r-oferta-regra').textContent = 'Depois da compra, volte a esta aba e toque no botão abaixo para receber o e-book. Não pedimos comprovante: confiamos na sua palavra. A oferta vale enquanto estiver anunciada nesta página.';
   $('r-ebook-texto').textContent = 'Obrigado por presentear. Aqui está o seu e-book, ' + CONFIG.ebook + ', de Ismael Cristo. São sete dias de exercícios, com papel e caneta.';
   $('r-ebook-link').href = CONFIG.ebookArquivo;
@@ -498,7 +533,15 @@ function ligar() {
   $('voltar-alguem').addEventListener('click', () => { estado.i = FRASES.length - 1; pergunta(); });
   $('romper').addEventListener('click', abrir);
   $('romper2').addEventListener('click', abrir);
-  $('r-ja-comprei').addEventListener('click', () => { $('r-ebook').hidden = false; $('r-ja-comprei').setAttribute('aria-expanded', 'true'); $('r-ebook-link').focus(); });
+  const convite = $('convite');
+function abrirConvite(ev) { if (typeof convite.showModal !== 'function') return; ev.preventDefault(); convite.showModal(); }
+$('r-comprar').addEventListener('click', abrirConvite);
+$('r-plano-livro').addEventListener('click', abrirConvite);
+$('c-fechar').addEventListener('click', () => convite.close());
+$('c-um').addEventListener('click', () => convite.close());
+$('c-dois').addEventListener('click', () => { convite.close(); $('r-ja-comprei').scrollIntoView({ block: 'center' }); });
+convite.addEventListener('click', ev => { if (ev.target === convite) convite.close(); });
+$('r-ja-comprei').addEventListener('click', () => { $('r-ebook').hidden = false; $('r-ja-comprei').setAttribute('aria-expanded', 'true'); $('r-ebook-link').focus(); });
 $('refazer').addEventListener('click', () => { estado = novo(); mostrar('inicio', 'comecar'); });
   document.addEventListener('keydown', e => {
     if (estado.tela !== 'pergunta' || e.ctrlKey || e.metaKey || e.altKey) return;
