@@ -135,6 +135,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .carta .acao{background:var(--azul);color:var(--creme)}
 .bloco{display:flex;flex-direction:column;gap:.9rem}
 .bloco>h2{font-size:1.6rem}
+.bloco>h3.gratidao{font-size:1.25rem;color:var(--sol);margin-top:.4rem}
+#r-ebook{display:flex;flex-direction:column;gap:.9rem}
+#r-ebook[hidden]{display:none}
 .espera{text-align:left;border:1.5px solid var(--linha);border-radius:.75rem;background:transparent;padding:1rem;display:flex;flex-direction:column;gap:.35rem}
 .espera b{font-family:var(--f-titulo);font-size:1.3rem;font-weight:600}
 .espera span{font-family:var(--f-carta);font-style:italic}
@@ -168,7 +171,7 @@ details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3
     <blockquote class="trecho" id="r-trecho"></blockquote>
     <p class="fonte" id="r-fonte"></p>
     <p id="r-leitura">Pelas suas respostas, esta foi a virtude mais presente nos seus últimos 30 dias.</p>
-    <a class="acao" id="r-comprar" target="_blank" rel="noopener">Quero ler a minha carta inteira</a>
+    <a class="acao" id="r-comprar" target="_blank" rel="noopener">Continuar lendo a minha carta</a>
     <p class="fonte" id="r-preco"></p>
   </article>
 
@@ -181,6 +184,7 @@ details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3
       <p>Escolha pelo menos dois dos três exercícios e pratique por sete dias.</p>
       <ol id="r-plano-lista"></ol>
       <p class="miudo" id="r-passo-pagina"></p>
+      <a class="discreto" id="r-plano-livro" target="_blank" rel="noopener" style="padding-top:0"></a>
       <div class="par">
         <a class="acao" id="r-plano-whats" target="_blank" rel="noopener">Guardar no WhatsApp</a>
         <button class="acao contorno" id="r-plano-copiar" type="button">Copiar o plano</button>
@@ -202,9 +206,18 @@ details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3
   </div>
 
   <div class="bloco">
-    <h2>Um livro para você, outro para quem você pensou</h2>
+    <h2 id="r-oferta-titulo"></h2>
     <p id="r-oferta"></p>
-    <a class="acao" id="r-comprar2" target="_blank" rel="noopener">Ver o livro na Loja UICLAP</a>
+    <h3 class="gratidao">Gratidão na prática</h3>
+    <p id="r-gratidao"></p>
+    <a class="acao" id="r-comprar2" target="_blank" rel="noopener"></a>
+    <p class="miudo" id="r-oferta-preco"></p>
+    <p class="miudo" id="r-oferta-regra"></p>
+    <button class="acao contorno" id="r-ja-comprei" type="button" aria-expanded="false" aria-controls="r-ebook">Já comprei os dois exemplares</button>
+    <div id="r-ebook" hidden>
+      <p id="r-ebook-texto"></p>
+      <a class="acao" id="r-ebook-link" target="_blank" rel="noopener">Baixar o e-book (PDF)</a>
+    </div>
   </div>
 
   <div class="rodape">
@@ -226,6 +239,11 @@ details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3
 const CONFIG = {
   preco: 'R$ 49,99',                                   // preço na Loja UICLAP conferido em 1º/1/2027 (era R$ 44,04 até 31/12/2026)
   loja: 'https://loja.uiclap.com/titulo/ua248734',
+  presente: 'https://s.uiclap.com/3FU',                // cupom "Presente da Carta": leva ao carrinho com 10% de desconto
+  precoComPresente: 'R$ 45,01',                        // conferido no carrinho da UICLAP em 1º/1/2027 (desconto de R$ 4,98)
+  doisComPresente: 'R$ 90,02',                         // dois exemplares com o cupom, conferido no carrinho em 1º/1/2027 (R$ 99,98 menos R$ 9,96)
+  ebook: 'Sete dias de bom humor',                     // e-book digital dado a quem compra o segundo exemplar para presentear
+  ebookArquivo: '/ebook/sete-dias-de-bom-humor.pdf',    // arquivo no próprio site; entregue na confiança a quem diz que comprou dois exemplares
   enderecoDoTeste: 'somoscentuplo.com.br/carta'
 };
 
@@ -394,8 +412,9 @@ function resultado() {
   $('r-titulo').innerHTML = '<small>A sua carta é a ' + v.da.split(' ')[0] + '</small>' + v.nome;
   $('r-trecho').textContent = v.trecho;
   $('r-fonte').textContent = 'Página ' + v.paginaTrecho + ' de O melhor ainda está por vir, de Ismael Cristo.';
-  $('r-preco').textContent = CONFIG.preco + ' na Loja UICLAP, mais o frete, calculado pelo seu CEP.';
-  $('r-comprar').href = $('r-comprar2').href = CONFIG.loja;
+  $('r-preco').textContent = 'Presente da Carta: quem faz o teste ganha 10% de desconto no livro. De ' + CONFIG.preco + ' por ' + CONFIG.precoComPresente +
+    ' na Loja UICLAP, mais o frete. O botão leva ao carrinho da loja, com o desconto já aplicado.';
+  $('r-comprar').href = $('r-comprar2').href = CONFIG.presente;
 
   const esperam = queEsperam(s, estado.topo);
   $('r-espera-titulo').textContent = (esperam.length === 3 ? 'Três' : 'Duas') + ' cartas esperam por você';
@@ -425,8 +444,20 @@ function resultado() {
   $('r-whats').href = 'https://wa.me/?text=' + encodeURIComponent(m);
   $('r-copiado').textContent = '';
 
-  $('r-oferta').textContent = 'No livro estão a sua carta inteira e as outras seis. Custa ' + CONFIG.preco +
-    ' na Loja UICLAP, que imprime e envia para o endereço que você indicar, mais o frete.';
+  const a = pensou && virtude(estado.alguem);
+  $('r-oferta-titulo').textContent = pensou ? 'E a carta de quem você pensou?' : 'Sete cartas, um só livro';
+  $('r-oferta').textContent = pensou
+    ? 'Você disse que admira nessa pessoa a virtude ' + a.da + '. No livro, a carta ' + a.da + ' vai da página ' + a.pagina + ' à ' + a.ate + '. Dar o livro é um jeito de dizer isso a ela sem precisar de discurso.'
+    : 'A sua carta é uma das sete. As outras seis estão no mesmo livro: O melhor ainda está por vir, de Ismael Cristo.';
+  $('r-gratidao').textContent = 'Leve dois exemplares: um para você e um para dar de presente. Quem recebe ganha o livro. E você, que presenteou, ganha de nós o e-book ' +
+    CONFIG.ebook + ', de Ismael Cristo, em formato digital.';
+  $('r-comprar2').textContent = 'Comprar dois exemplares com o Presente da Carta';
+  $('r-oferta-preco').textContent = 'O botão leva ao carrinho da Loja UICLAP com um exemplar e os 10% de desconto já aplicados. Mude a quantidade para 2: os dois saem por ' +
+    CONFIG.doisComPresente + ', mais o frete.';
+  $('r-oferta-regra').textContent = 'Depois da compra, volte a esta aba e toque no botão abaixo para receber o e-book. Não pedimos comprovante: confiamos na sua palavra. A oferta vale enquanto estiver anunciada nesta página.';
+  $('r-ebook-texto').textContent = 'Obrigado por presentear. Aqui está o seu e-book, ' + CONFIG.ebook + ', de Ismael Cristo. São sete dias de exercícios, com papel e caneta.';
+  $('r-ebook-link').href = CONFIG.ebookArquivo;
+  $('r-ebook').hidden = true; $('r-ja-comprei').setAttribute('aria-expanded', 'false');
 
   const lista = $('r-somas'); lista.textContent = '';
   VIRTUDES.forEach(x => {
@@ -454,6 +485,8 @@ function passo() {
   const lista = $('r-plano-lista'); lista.textContent = '';
   e.plano.forEach(item => { const li = document.createElement('li'); li.textContent = item; lista.appendChild(li); });
   $('r-passo-pagina').textContent = 'No livro, a carta ' + e.da + ' vai da página ' + e.pagina + ' à ' + e.ate + '.';
+  $('r-plano-livro').href = CONFIG.presente;
+  $('r-plano-livro').textContent = 'Ler a carta ' + e.da + ' no livro, com o Presente da Carta';
   $('r-plano-whats').href = 'https://wa.me/?text=' + encodeURIComponent(textoDoPlano(e));
   $('r-plano-copiado').textContent = '';
 }
@@ -465,7 +498,8 @@ function ligar() {
   $('voltar-alguem').addEventListener('click', () => { estado.i = FRASES.length - 1; pergunta(); });
   $('romper').addEventListener('click', abrir);
   $('romper2').addEventListener('click', abrir);
-  $('refazer').addEventListener('click', () => { estado = novo(); mostrar('inicio', 'comecar'); });
+  $('r-ja-comprei').addEventListener('click', () => { $('r-ebook').hidden = false; $('r-ja-comprei').setAttribute('aria-expanded', 'true'); $('r-ebook-link').focus(); });
+$('refazer').addEventListener('click', () => { estado = novo(); mostrar('inicio', 'comecar'); });
   document.addEventListener('keydown', e => {
     if (estado.tela !== 'pergunta' || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = Number(e.key);
